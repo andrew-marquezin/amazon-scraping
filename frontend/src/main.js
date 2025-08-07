@@ -7,8 +7,10 @@ document.getElementById('scrapeBtn').addEventListener('click', async () => {
   const resultsDiv = document.getElementById('results');
   resultsDiv.innerHTML = '';
 
+  // exclude the first item which is usually a header or non-product item
   const filtered = data.results.slice(1)
 
+  // display the actual results
   filtered.forEach(item => {
     const itemDiv = document.createElement('div');
     itemDiv.classList.add('item');

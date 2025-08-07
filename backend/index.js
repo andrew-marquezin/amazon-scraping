@@ -14,6 +14,9 @@ app.get('/', (req, res) => {
 })
 
 app.get('/api/scrape', (req, res) => {
+
+  // list of titles to exclude from results
+  // these are usually section headers or non-product items
   const excludedItems = [
     'Featured from the store',
     'Results',
@@ -29,6 +32,9 @@ app.get('/api/scrape', (req, res) => {
     'No title'
   ];
   const keyword = req.query.keyword;
+
+  // request configuration
+  // using a generic User-Agent to avoid blocking by Amazon
   const options = {
     method: 'GET',
     url: `https://www.amazon.com/s?k=${keyword}`,
